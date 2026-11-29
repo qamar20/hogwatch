@@ -1,0 +1,8 @@
+{
+  "claudeCodeVersion": "2.1.330",
+  "recordedAt": "2026-11-22",
+  "platform": "macOS",
+  "hookErrorsVisible": false,
+  "noticeableDelay": false,
+  "notes": "Owner ran probe/SESSION.md; npm test 27/27 on the Mac first. Step 7's username check printed 1: the bare username survived in `ls -l` output of a subagent's Bash call. Fixed in scrub.mjs (bare-username rule) and re-scrubbed on the owner's machine with --home; check then printed 0. Step 1 of the prompt (task list) was skipped by Claude: no task-list tool in that session. Owner reported no hook error text and no unusual pauses."
+}

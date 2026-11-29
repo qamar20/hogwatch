@@ -1,0 +1,15 @@
+name: Feature request
+description: An idea for HogWatch.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you'd like to see or do
+      description: Describe the situation and what would help. A sketch or screenshot is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried or considered

@@ -1,0 +1,271 @@
+{
+  "total": 64,
+  "rawLines": 0,
+  "eventCounts": {
+    "SessionStart": 1,
+    "UserPromptSubmit": 5,
+    "PreToolUse": 16,
+    "PostToolUse": 14,
+    "PermissionRequest": 4,
+    "Notification": 1,
+    "SubagentStart": 6,
+    "PostToolUseFailure": 2,
+    "Stop": 5,
+    "SubagentStop": 9,
+    "SessionEnd": 1
+  },
+  "fieldsByEvent": {
+    "SessionStart": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "scratchpad_dir",
+      "session_id",
+      "source",
+      "transcript_path"
+    ],
+    "UserPromptSubmit": [
+      "cwd",
+      "hook_event_name",
+      "permission_mode",
+      "prompt",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "transcript_path"
+    ],
+    "PreToolUse": [
+      "agent_id",
+      "agent_type",
+      "cwd",
+      "effort",
+      "hook_event_name",
+      "permission_mode",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path"
+    ],
+    "PostToolUse": [
+      "agent_id",
+      "agent_type",
+      "cwd",
+      "duration_ms",
+      "effort",
+      "hook_event_name",
+      "permission_mode",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_response",
+      "tool_use_id",
+      "transcript_path"
+    ],
+    "PermissionRequest": [
+      "agent_id",
+      "agent_type",
+      "cwd",
+      "effort",
+      "hook_event_name",
+      "permission_mode",
+      "permission_suggestions",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "transcript_path"
+    ],
+    "Notification": [
+      "cwd",
+      "hook_event_name",
+      "message",
+      "notification_type",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "transcript_path"
+    ],
+    "SubagentStart": [
+      "agent_id",
+      "agent_type",
+      "cwd",
+      "hook_event_name",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "transcript_path"
+    ],
+    "PostToolUseFailure": [
+      "cwd",
+      "duration_ms",
+      "effort",
+      "error",
+      "hook_event_name",
+      "is_interrupt",
+      "permission_mode",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path"
+    ],
+    "Stop": [
+      "background_tasks",
+      "cwd",
+      "effort",
+      "hook_event_name",
+      "last_assistant_message",
+      "permission_mode",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_crons",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path"
+    ],
+    "SubagentStop": [
+      "agent_id",
+      "agent_transcript_path",
+      "agent_type",
+      "background_tasks",
+      "cwd",
+      "effort",
+      "hook_event_name",
+      "last_assistant_message",
+      "permission_mode",
+      "prompt_id",
+      "scratchpad_dir",
+      "session_crons",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path"
+    ],
+    "SessionEnd": [
+      "cwd",
+      "hook_event_name",
+      "prompt_id",
+      "reason",
+      "scratchpad_dir",
+      "session_id",
+      "transcript_path"
+    ]
+  },
+  "agents": [
+    {
+      "agentId": "aec566b4610f6fcdc",
+      "agentType": "Explore",
+      "toolEvents": 2
+    },
+    {
+      "agentId": "af141e42a8455c540",
+      "agentType": "Explore",
+      "toolEvents": 4
+    },
+    {
+      "agentId": "afa9c6041c2351fc9",
+      "agentType": "Explore",
+      "toolEvents": 4
+    },
+    {
+      "agentId": "a18bb633717b40d13",
+      "agentType": "general-purpose",
+      "toolEvents": 4
+    },
+    {
+      "agentId": "adf5a4fc007c90b94",
+      "agentType": "general-purpose",
+      "toolEvents": 2
+    }
+  ],
+  "toolEventsWithAgentId": 16,
+  "dispatches": [
+    {
+      "toolUseId": "toolu_01HaczpWmBj84B7tDCDYgYje",
+      "subagentType": "Explore",
+      "inputKeys": [
+        "description",
+        "prompt",
+        "subagent_type"
+      ],
+      "agentId": "aec566b4610f6fcdc",
+      "startSeen": true,
+      "order": "pre-first",
+      "dispatchedBy": null
+    },
+    {
+      "toolUseId": "toolu_01FNWS4eYt2Zm5aKcZ7tSES9",
+      "subagentType": "Explore",
+      "inputKeys": [
+        "description",
+        "prompt",
+        "subagent_type"
+      ],
+      "agentId": "afa9c6041c2351fc9",
+      "startSeen": true,
+      "order": "pre-first",
+      "dispatchedBy": null
+    },
+    {
+      "toolUseId": "toolu_012cq8a5zsv9BAetjmiYzqN1",
+      "subagentType": "Explore",
+      "inputKeys": [
+        "description",
+        "prompt",
+        "subagent_type"
+      ],
+      "agentId": "af141e42a8455c540",
+      "startSeen": true,
+      "order": "pre-first",
+      "dispatchedBy": null
+    },
+    {
+      "toolUseId": "toolu_011w8WTfkBZmaEWpxgVHAznq",
+      "subagentType": "general-purpose",
+      "inputKeys": [
+        "description",
+        "prompt",
+        "subagent_type"
+      ],
+      "agentId": "a18bb633717b40d13",
+      "startSeen": true,
+      "order": "pre-first",
+      "dispatchedBy": null
+    },
+    {
+      "toolUseId": "toolu_011BdRYUeZ3W7SFUZdBXDxUQ",
+      "subagentType": "general-purpose",
+      "inputKeys": [
+        "description",
+        "prompt",
+        "subagent_type"
+      ],
+      "agentId": "adf5a4fc007c90b94",
+      "startSeen": true,
+      "order": "pre-first",
+      "dispatchedBy": "a18bb633717b40d13"
+    }
+  ],
+  "phantomStops": 3,
+  "toolFailures": [
+    {
+      "tool": "Bash",
+      "count": 1
+    },
+    {
+      "tool": "Read",
+      "count": 1
+    }
+  ],
+  "notificationTypes": {
+    "permission_prompt": 1
+  },
+  "permissionRequests": 4
+}

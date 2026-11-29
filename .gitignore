@@ -1,0 +1,6 @@
+node_modules/
+probe/out/
+.claude/settings.local.json
+.superpowers/
+.DS_Store
+client/dist/

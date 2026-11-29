@@ -1,0 +1,63 @@
+{
+  "name": "hogwatch",
+  "version": "0.1.0",
+  "description": "Watch your Claude Code agents and subagents at work, live, as a small isometric town.",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "ai-agents",
+    "subagents",
+    "observability",
+    "hooks",
+    "threejs",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "author": "celeborn",
+  "homepage": "https://github.com/qamar20/hogwatch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qamar20/hogwatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qamar20/hogwatch/issues"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "hogwatch": "bin/hogwatch.mjs"
+  },
+  "scripts": {
+    "test": "node --test probe/test/*.test.mjs hook/test/*.test.mjs && vitest run",
+    "typecheck": "tsc --noEmit",
+    "serve": "tsx server/src/cli.ts serve",
+    "replay": "tsx server/src/cli.ts replay",
+    "build": "vite build --config client/vite.config.ts",
+    "dev:client": "vite build --watch --config client/vite.config.ts",
+    "start": "tsx server/src/cli.ts start",
+    "demo": "tsx server/src/cli.ts demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.170.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0",
+    "ws": "^8.23.0"
+  }
+}
