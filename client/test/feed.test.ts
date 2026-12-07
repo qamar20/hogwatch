@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { WireSession } from '../../server/src/types';
 import { toWireSession } from '../../server/src/wire';
 import { FIXTURE_SESSION, fold, loadFixture } from '../../server/test/helpers';
-import { feedLines, groupSessions } from '../src/state/feed';
+import { feedLines, groupSessions, sessionLabel } from '../src/state/feed';
 
 const fixture = toWireSession(fold(loadFixture()).sessions[FIXTURE_SESSION]);
 
@@ -81,4 +81,11 @@ test('finished and joined lines never fold', () => {
   const w = fixture.workers[0].id;
   const s = { ...fixture, feed: [1, 2].map((at) => ({ at, agentId: w, kind: 'finished' as const, text: 'finished.' })) };
   expect(feedLines(s)).toHaveLength(2);
+});
+
+test('session picker labels carry the start date and time, with the year only when it differs', () => {
+  const at = new Date(2026, 11, 5, 14, 51).getTime();
+  const s = { ...fixture, projectName: 'buddy-3d', startedAt: at };
+  expect(sessionLabel(s, new Date(2026, 11, 7, 20, 46).getTime(), 'en-GB')).toBe('buddy-3d, Sat 5 Dec, 14:51');
+  expect(sessionLabel(s, new Date(2027, 0, 2, 9, 0).getTime(), 'en-GB')).toBe('buddy-3d, Sat, 5 Dec 2026, 14:51');
 });

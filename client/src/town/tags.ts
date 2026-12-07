@@ -2,7 +2,7 @@
 import type { AgentStatus, WireAgent } from '../../../server/src/types';
 import { type Glyph, toolGlyph } from '../icons';
 
-export type Tone = 'working' | 'waiting' | 'done' | 'failed' | 'idle';
+export type Tone = 'working' | 'waiting' | 'checking' | 'done' | 'failed' | 'idle';
 export interface TagContent {
   title: string;
   activity: string;
@@ -35,8 +35,9 @@ export function tagContent(agent: WireAgent, now: number, runningWorkers = 0): T
       tone = 'working';
       break;
     case 'waiting':
-      activity = 'Needs permission';
-      tone = 'waiting';
+      // An auto-mode check may be a prompt or Claude Code still deciding: amber, not the red alert.
+      activity = agent.permissionCheck ? 'Permission check' : 'Needs permission';
+      tone = agent.permissionCheck ? 'checking' : 'waiting';
       break;
     case 'done':
       activity = 'Done';
@@ -106,7 +107,7 @@ export function cardContent(
     agent.status === 'tool' ? toolGlyph(agent.currentTool) : agent.status === 'thinking' ? 'dots' : undefined;
 
   if (agent.status === 'waiting') {
-    return { ...base, line: 'Needs permission', glyphs: [{ glyph: toolGlyph(agent.waitingFor), on: true }], spinner: false, expanded: true };
+    return { ...base, line: tag.activity, glyphs: [{ glyph: toolGlyph(agent.waitingFor), on: true }], spinner: false, expanded: true };
   }
   if (agent.status === 'failed') {
     return { ...base, line: tag.activity, glyphs: [], spinner: false, expanded: true };

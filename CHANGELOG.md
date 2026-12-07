@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- In auto mode, a permission request that is still unresolved after 6 seconds shows as an amber "Permission check" instead of the red "Needs permission" alert, and doesn't count as "need you". Claude Code may be asking you, or still deciding on its own; its events don't say which. Requests it settles sooner no longer show at all. Other permission modes keep the red alert.
+- The session picker shows each session's start date as well as its time.
+
 ## 0.1.0 (2026-11-29)
 
 First public release.

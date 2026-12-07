@@ -88,3 +88,9 @@ test('unknown and mcp tools map to wrench and plug', () => {
   expect(cardContent(agent({ status: 'tool', currentTool: 'mcp__github__create_issue' }), ctx).glyphs[0].glyph).toBe('plug');
   expect(cardContent(agent({ status: 'tool', currentTool: 'Brand-New' }), ctx).glyphs[0].glyph).toBe('wrench');
 });
+
+test('an auto-mode permission check is amber, not the red permission alert', () => {
+  const a = agent({ status: 'waiting', permissionCheck: true, waitingFor: 'Bash' });
+  expect(tagContent(a, 42_000)).toEqual({ title: 'Agent 2', activity: 'Permission check', elapsed: '0:42', tone: 'checking' });
+  expect(cardContent(a, { now: 42_000, running: 0, selected: false })).toMatchObject({ tone: 'checking', line: 'Permission check', expanded: true });
+});

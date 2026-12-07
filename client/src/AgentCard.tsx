@@ -167,11 +167,16 @@ export const AgentCard = forwardRef<HTMLElement, Props>(function AgentCard(
       </button>
 
       {waiting && (
-        <div className={`ask${open ? '' : ' slim'}`}>
+        <div className={`ask${agent.permissionCheck ? ' check' : ''}${open ? '' : ' slim'}`}>
           <Icon glyph={toolGlyph(agent.waitingFor)} />
           <div>
-            <b>{open ? 'Waiting for your permission' : 'Needs permission'}</b>
-            {open && <small>{agent.waitingFor ?? 'A tool'} · answer in your terminal</small>}
+            <b>{agent.permissionCheck ? 'Checking permission' : open ? 'Waiting for your permission' : 'Needs permission'}</b>
+            {open && (
+              <small>
+                {agent.waitingFor ?? 'A tool'} ·{' '}
+                {agent.permissionCheck ? 'auto mode, may be asking in your terminal' : 'answer in your terminal'}
+              </small>
+            )}
           </div>
           <span className="t">{waitedFor}</span>
         </div>

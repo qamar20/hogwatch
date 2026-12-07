@@ -1,18 +1,15 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import type { WireSession } from '../../server/src/types';
 import { Feed } from './Feed';
 import { MoodSwitch } from './MoodSwitch';
 import { Roster } from './Roster';
 import { connect } from './state/connection';
-import { groupSessions } from './state/feed';
+import { groupSessions, sessionLabel } from './state/feed';
 import { loadMoodSetting, type MoodSetting, moodFor, saveMoodSetting } from './state/mood';
 import { NARROW_QUERY, feedShown, rosterShown } from './state/panels';
 import { sessionProgress } from './state/progress';
 import { createStore } from './state/store';
 import { TownView } from './town/TownView';
 
-const startedAt = (s: WireSession) =>
-  new Date(s.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 
 export function App() {
   const store = useMemo(createStore, []);
@@ -88,7 +85,7 @@ export function App() {
                 <optgroup key={g.project} label={g.project}>
                   {g.sessions.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {g.project}, started {startedAt(s)}
+                      {sessionLabel(s, clock.getTime())}
                     </option>
                   ))}
                 </optgroup>

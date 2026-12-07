@@ -93,6 +93,7 @@ test('waits on PermissionRequest until the next Post for that agent', () => {
   const s = fold(asked).sessions.s1;
   expect(s.foreman.status).toBe('waiting');
   expect(s.feed[0]).toMatchObject({ kind: 'waiting', agentId: 'main:s1', text: 'needs permission: Write' });
+  expect(s.foreman.permissionCheck).toBeUndefined();
   expect(fold([...asked, post('w1', 'Write')]).sessions.s1.foreman.status).toBe('thinking');
 });
 
@@ -213,4 +214,49 @@ test('statusSince starts at creation and moves only when the status changes', ()
   expect(at([s0, ups, p1, p2])).toBe(300);
   expect(at([s0, ups, p1, p2, q1])).toBe(300);
   expect(at([s0, ups, p1, p2, q1, q2])).toBe(500);
+});
+
+// Auto mode: Claude Code sends PermissionRequest for every call its auto check reviews; most are approved
+// without asking. Only a permission_prompt Notification means the user actually sees a prompt.
+const autoAsk = (tool: string, extra = {}) => ev({ hook_event_name: 'PermissionRequest', tool_name: tool, permission_mode: 'auto', ...extra });
+const prompted = () => ev({ hook_event_name: 'Notification', notification_type: 'permission_prompt', message: 'Claude needs your permission to use Bash' });
+
+test('in auto mode a PermissionRequest alone is not a wait: the tool keeps running, no feed line', () => {
+  const s = fold([start(), pre('b1', 'Bash'), autoAsk('Bash')]).sessions.s1;
+  expect(s.foreman.status).toBe('tool');
+  expect(s.foreman.waitingFor).toBeUndefined();
+  expect(s.feed).toEqual([]);
+});
+
+test('in auto mode a permission_prompt Notification turns the pending request into a wait until the tool ends', () => {
+  const asked = [start(), pre('b1', 'Bash'), autoAsk('Bash'), prompted()];
+  const s = fold(asked).sessions.s1;
+  expect(s.foreman.status).toBe('waiting');
+  expect(s.foreman.waitingFor).toBe('Bash');
+  // Claude Code sends this notification 6 s after any unresolved request, prompted or still being checked.
+  expect(s.foreman.permissionCheck).toBe(true);
+  expect(s.feed).toEqual([expect.objectContaining({ kind: 'checking', agentId: 'main:s1', text: 'permission check: Bash' })]);
+  const done = fold([...asked, post('b1', 'Bash')]).sessions.s1.foreman;
+  expect(done.status).toBe('thinking');
+  expect(done.permissionCheck).toBeUndefined();
+});
+
+test('a permission_prompt Notification after the auto-approved tool has ended changes nothing', () => {
+  const state = fold([start(), pre('b1', 'Bash'), autoAsk('Bash'), post('b1', 'Bash')]);
+  expect(reduce(state, prompted())).toBe(state);
+});
+
+test('a subagent with a pending auto-mode request waits when the prompt notification comes (it carries no agent id)', () => {
+  const s = fold([
+    start(),
+    ev({ hook_event_name: 'SubagentStart', agent_id: 'a1', agent_type: 'Explore' }),
+    pre('r1', 'Edit', { agent_id: 'a1' }),
+    autoAsk('Edit', { agent_id: 'a1' }),
+    prompted(),
+  ]).sessions.s1;
+  const w = s.workers.find((x) => x.id === 'a1')!;
+  expect(w.status).toBe('waiting');
+  expect(w.waitingFor).toBe('Edit');
+  expect(w.permissionCheck).toBe(true);
+  expect(s.foreman.status).not.toBe('waiting');
 });

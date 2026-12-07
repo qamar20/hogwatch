@@ -75,6 +75,16 @@ function newSession(p: HookPayload, at: number): Session {
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);
 
+function startWaiting(session: Session, agent: Agent, tool: string | undefined, at: number, check = false): void {
+  setStatus(agent, 'waiting', at);
+  agent.waitingFor = tool ?? 'tool';
+  agent.permissionCheck = check || undefined;
+  const item = check
+    ? { at, agentId: agent.id, kind: 'checking' as const, text: `permission check: ${tool ?? 'a tool'}` }
+    : { at, agentId: agent.id, kind: 'waiting' as const, text: `needs permission: ${tool ?? 'a tool'}` };
+  pushCapped(session.feed, item, FEED_CAP);
+}
+
 /** Applies one event to an already-copied session. Returns whether anything changed. */
 function apply(session: Session, event: ReceivedEvent): boolean {
   const p = event.payload;
@@ -108,14 +118,27 @@ function apply(session: Session, event: ReceivedEvent): boolean {
     case 'PermissionRequest': {
       const agent = findAgent(session, str(p.agent_id));
       if (!agent) return false;
-      setStatus(agent, 'waiting', at);
-      agent.waitingFor = str(p.tool_name) ?? 'tool';
-      pushCapped(
-        session.feed,
-        { at, agentId: agent.id, kind: 'waiting', text: `needs permission: ${str(p.tool_name) ?? 'a tool'}` },
-        FEED_CAP,
-      );
+      // Auto mode reviews most calls and approves them without asking: only a permission_prompt
+      // Notification shows the user is really being asked.
+      if (p.permission_mode === 'auto') {
+        agent.pendingPermission = str(p.tool_name) ?? 'tool';
+        return true;
+      }
+      startWaiting(session, agent, str(p.tool_name), at);
       return true;
+    }
+
+    case 'Notification': {
+      if (p.notification_type !== 'permission_prompt') return false;
+      // Notifications carry no agent id: every agent with a request under review is now waiting on the user.
+      let changed = false;
+      for (const agent of [session.foreman, ...session.workers]) {
+        if (!agent.pendingPermission || agent.status === 'done' || agent.status === 'failed') continue;
+        startWaiting(session, agent, agent.pendingPermission, at, true);
+        agent.pendingPermission = undefined;
+        changed = true;
+      }
+      return changed;
     }
 
     case 'Stop':
@@ -123,6 +146,8 @@ function apply(session: Session, event: ReceivedEvent): boolean {
       if (str(p.prompt_id) && session.turnPromptId && p.prompt_id !== session.turnPromptId) return false;
       setStatus(session.foreman, 'idle', at);
       session.foreman.waitingFor = undefined;
+      session.foreman.pendingPermission = undefined;
+      session.foreman.permissionCheck = undefined;
       session.foreman.currentTool = undefined;
       if (str(p.last_assistant_message) !== undefined) session.foreman.finalReport = str(p.last_assistant_message);
       return true;
@@ -195,7 +220,11 @@ function toolEnded(session: Session, event: ReceivedEvent, outcome: ToolCall['ou
   }
 
   // Only the tool that asked for permission ends the wait, not a parallel call finishing.
-  if (agent.waitingFor && (outcome === 'denied' || name === agent.waitingFor)) agent.waitingFor = undefined;
+  if (agent.waitingFor && (outcome === 'denied' || name === agent.waitingFor)) {
+    agent.waitingFor = undefined;
+    agent.permissionCheck = undefined;
+  }
+  if (agent.pendingPermission && (outcome === 'denied' || name === agent.pendingPermission)) agent.pendingPermission = undefined;
   if (settled(agent)) return true; // a late event must not reopen a finished agent
 
   const open = agent.toolHistory.filter((c) => !c.outcome);

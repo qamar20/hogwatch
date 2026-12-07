@@ -9,7 +9,7 @@ function lineGlyph(kind: string, text: string): Glyph {
   if (kind === 'joined') return 'robot';
   if (kind === 'finished') return 'page';
   if (kind === 'failed') return 'alert';
-  return toolGlyph(/permission: (\S+)/.exec(text)?.[1]);
+  return toolGlyph(/permission(?: check)?: (\S+)/.exec(text)?.[1]);
 }
 
 const STICK_PX = 40;

@@ -22,7 +22,7 @@ export function feedLines(session: WireSession): FeedLine[] {
   for (const item of session.feed) {
     // An agent asking again for the same tool, with nothing in between, extends the line above.
     const last = lines.at(-1);
-    if (item.kind === 'waiting' && last?.kind === 'waiting' && last.agentId === item.agentId && last.text === item.text) {
+    if ((item.kind === 'waiting' || item.kind === 'checking') && last?.kind === item.kind && last.agentId === item.agentId && last.text === item.text) {
       last.count += 1;
       last.at = item.at;
       continue;
@@ -49,4 +49,17 @@ export function groupSessions(sessions: WireSession[]): { project: string; sessi
     groups.set(project, [...(groups.get(project) ?? []), s]);
   }
   return [...groups].map(([project, list]) => ({ project, sessions: list }));
+}
+
+/** Picker label: project, start date and time ("buddy-3d, Sat 5 Dec, 14:51"); the year only when it isn't this year's. */
+export function sessionLabel(session: WireSession, now: number = Date.now(), locale?: string): string {
+  const start = new Date(session.startedAt);
+  const date = start.toLocaleDateString(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    ...(start.getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' } : {}),
+  });
+  const time = start.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false });
+  return `${session.projectName}, ${date}, ${time}`;
 }

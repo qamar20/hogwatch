@@ -81,3 +81,16 @@ test('30 agents in 6 districts keep a stable order', () => {
   const since = a.waiting.map((c) => workers.find((w) => w.id === c.id)!.statusSince);
   expect([...since].sort((x, y) => x - y)).toEqual(since);
 });
+
+test('an auto-mode permission check is listed with the working agents and does not count as "need you"', () => {
+  const v = rosterView(
+    session([worker('w1', { status: 'waiting', permissionCheck: true, statusSince: 1 }), worker('w2', { status: 'waiting', statusSince: 2 })], {
+      status: 'waiting',
+      permissionCheck: true,
+    }),
+    none,
+  );
+  expect(ids(v.waiting)).toEqual(['w2']);
+  expect(ids(v.working)).toEqual(['w1']);
+  expect(v.needYou).toBe(1);
+});

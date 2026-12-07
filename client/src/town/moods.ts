@@ -37,6 +37,8 @@ export interface MoodSpec {
   foreman: string;
   smoke: string;
   alert: string;
+  /** Auto-mode permission check: amber, not the red alert. */
+  check: string;
   failed: string;
   visor: string;
   vest: string;
@@ -83,6 +85,7 @@ export const MOODS: Record<Mood, MoodSpec> = {
     foreman: '#f5b400',
     smoke: '#ffffff',
     alert: '#e5484d',
+    check: '#e39a1d',
     failed: '#e5484d',
     visor: '#38bdf8',
     vest: '#ff7a1a',
@@ -132,6 +135,7 @@ export const MOODS: Record<Mood, MoodSpec> = {
     foreman: '#ffb347',
     smoke: '#8a98a8',
     alert: '#ff5f57',
+    check: '#ffb347',
     failed: '#ff5f57',
     visor: '#7fd6ff',
     vest: '#ff8a3d',

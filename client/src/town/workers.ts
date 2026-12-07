@@ -69,12 +69,12 @@ export function makeRobot(color: string, paint = materials(), mood: Mood = paint
 }
 
 /** Visor red while waiting; wrench raised while in a tool call. */
-export function setRobotStatus(robot: THREE.Object3D, status: AgentStatus, mood: Mood): void {
+export function setRobotStatus(robot: THREE.Object3D, status: AgentStatus, mood: Mood, check = false): void {
   const m = MOODS[mood];
   robot.traverse((o) => {
     if (o.userData.kind === 'visor') {
       const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
-      const color = status === 'waiting' ? m.alert : status === 'failed' ? m.failed : m.visor;
+      const color = status === 'waiting' ? (check ? m.check : m.alert) : status === 'failed' ? m.failed : m.visor;
       mat.color.set(color);
       mat.emissive.set(color);
     }
@@ -128,7 +128,7 @@ function fillCard(element: HTMLElement, c: CardContent, foreman: boolean): void 
   }
   const parts: HTMLElement[] = [head];
   // Waiting or failed: one alert line — tool icon, text, timer.
-  if (c.tone === 'waiting' || c.tone === 'failed') {
+  if (c.tone === 'waiting' || c.tone === 'checking' || c.tone === 'failed') {
     const alert = el('div', 'alertline');
     alert.innerHTML = glyphs();
     alert.append(el('span', '', c.line ?? ''));
@@ -243,9 +243,10 @@ export class WorkerLayer {
       entry.robot.visible = pose.visible;
       entry.tag.visible = pose.visible;
       if (MOVING.includes(pose.phase)) moving = true;
-      if (entry.lastStatus !== worker.status) {
-        setRobotStatus(entry.robot, worker.status, this.mood);
-        entry.lastStatus = worker.status;
+      const look = `${worker.status}${worker.permissionCheck ? ':check' : ''}`;
+      if (entry.lastStatus !== look) {
+        setRobotStatus(entry.robot, worker.status, this.mood, worker.permissionCheck);
+        entry.lastStatus = look;
       }
       entry.lastText = this.render(entry.tag, worker, now, 0, entry.lastText);
     }

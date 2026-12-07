@@ -23,6 +23,9 @@
   --alertink: #6b2a2d;
   --alertchip: #ffc9c9;
   --alerthalo: rgba(229, 72, 77, 0.25);
+  --check: #c77d0a;
+  --checkbg: #fff6e6;
+  --checkink: #5c3a05;
   --link: #2f6fd0;
   --dash: #d9dde2;
   --hover: #f3efe4;
@@ -47,6 +50,9 @@
   --alertink: #ffd0cd;
   --alertchip: #ff9d97;
   --alerthalo: rgba(255, 95, 87, 0.35);
+  --check: #ffb347;
+  --checkbg: #2b2112;
+  --checkink: #ffe2b8;
   --link: #ffc477;
   --dash: #2c3d51;
   --hover: #1b2a3c;
@@ -996,4 +1002,36 @@ pre.report {
 .feed-line .count {
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Auto-mode permission check: Claude Code may be asking, or still deciding on its own. Amber, no pulse. */
+.feed-line.kind-checking .who,
+.feed-line.kind-checking .ico {
+  color: var(--check);
+}
+
+.acard.tone-checking .dot {
+  background: var(--check);
+}
+
+.ask.check {
+  background: var(--checkbg);
+  border-color: var(--check);
+  color: var(--checkink);
+}
+
+.ask.check b,
+.ask.check .t {
+  color: var(--check);
+}
+
+.card.tone-checking {
+  background: var(--checkbg);
+  border-color: var(--check);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--check) 30%, transparent), 3px 3px 0 var(--shadow);
+}
+
+.card.tone-checking .alertline {
+  color: var(--check);
+  font-weight: 600;
 }

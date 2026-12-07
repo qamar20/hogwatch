@@ -44,6 +44,10 @@ export interface Agent {
   error?: string;
   /** Tool name of a pending permission request; set from PermissionRequest until that tool ends. */
   waitingFor?: string;
+  /** The wait is an auto-mode permission check: Claude Code may be prompting, or still deciding on its own. */
+  permissionCheck?: boolean;
+  /** Auto mode: tool name of a PermissionRequest under review, not yet shown to the user. */
+  pendingPermission?: string;
 }
 
 export interface Building {
@@ -63,7 +67,7 @@ export interface Task {
 export interface FeedItem {
   at: number;
   agentId: string;
-  kind: 'joined' | 'finished' | 'failed' | 'waiting';
+  kind: 'joined' | 'finished' | 'failed' | 'waiting' | 'checking';
   text: string;
 }
 
@@ -109,7 +113,7 @@ export interface RecentCall {
   durationMs?: number;
 }
 
-export type WireAgent = Omit<Agent, 'toolHistory' | 'prompt' | 'finalReport'> & {
+export type WireAgent = Omit<Agent, 'toolHistory' | 'prompt' | 'finalReport' | 'pendingPermission'> & {
   toolCount: number;
   hasReport: boolean;
   /** The last 3 tool calls, oldest first. */

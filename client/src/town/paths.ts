@@ -22,7 +22,8 @@ export class PathLayer {
     const wanted = new Map<string, Tone>();
     if (spec) {
       for (const w of session.workers) {
-        if (w.status === 'waiting') wanted.set(w.id, 'waiting');
+        if (w.status === 'waiting' && !w.permissionCheck) wanted.set(w.id, 'waiting');
+        else if (w.status === 'waiting') wanted.set(w.id, 'working');
         else if (w.status === 'tool' || w.status === 'thinking') wanted.set(w.id, 'working');
       }
     }

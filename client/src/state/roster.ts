@@ -45,7 +45,8 @@ export function rosterView(
     return c;
   };
 
-  const waiting = session.workers.filter((w) => w.status === 'waiting');
+  const needsYou = (a: WireAgent) => a.status === 'waiting' && !a.permissionCheck;
+  const waiting = session.workers.filter(needsYou);
   const done = session.workers.filter((w) => w.status === 'done' || w.status === 'failed');
   const working = session.workers.filter((w) => !waiting.includes(w) && !done.includes(w));
   waiting.sort((a, b) => a.statusSince - b.statusSince || byId(a, b));
@@ -57,7 +58,7 @@ export function rosterView(
     waiting: waiting.map((w) => card(w, 'default')),
     working: working.map((w) => card(w, 'default')),
     done: done.map((w) => card(w, 'collapsed')),
-    needYou: waiting.length + (session.foreman.status === 'waiting' ? 1 : 0),
+    needYou: waiting.length + (needsYou(session.foreman) ? 1 : 0),
     total: session.workers.length,
   };
 }

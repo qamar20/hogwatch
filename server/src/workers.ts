@@ -123,6 +123,8 @@ function finish(session: Session, worker: Agent, at: number): void {
   setStatus(worker, 'done', at);
   worker.currentTool = undefined;
   worker.waitingFor = undefined;
+  worker.pendingPermission = undefined;
+  worker.permissionCheck = undefined;
   worker.endedAt = at;
   const b = session.buildings.find((x) => x.agentId === worker.id);
   if (b) b.state = 'built';

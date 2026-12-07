@@ -3,7 +3,7 @@
 import type { Agent, Session, WireAgent, WireSession } from './types';
 
 function toWireAgent(agent: Agent): WireAgent {
-  const { toolHistory, prompt: _prompt, finalReport, ...rest } = agent;
+  const { toolHistory, prompt: _prompt, finalReport, pendingPermission: _pending, ...rest } = agent;
   const recentCalls = toolHistory
     .slice(-3)
     .map(({ name, inputSummary, outcome, durationMs }) => ({ name, inputSummary, outcome, durationMs }));
