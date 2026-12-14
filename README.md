@@ -9,7 +9,7 @@
 ![Node 20+](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.330-6c5ce7)
 
-<img src="docs/images/hero.gif" alt="A town filling in as Claude Code subagents join, work, ask for permission and finish" width="900">
+<img src="docs/images/town-night.jpg" alt="HogWatch at night: a town of 51 agents across two districts, the foreman waiting for one worker, the activity feed and the agents panel" width="900">
 
 </div>
 
@@ -19,6 +19,8 @@ When Claude Code fans out to subagents, the work disappears into a spinner. HogW
 - each piece of dispatched work is a **building**, which rises from scaffold and crane to finished as the worker completes it.
 
 Everything stays on your machine.
+
+<p align="center"><img src="docs/images/hero.gif" alt="A town filling in as Claude Code subagents join, work, ask for permission and finish" width="720"></p>
 
 ## Quick start
 
